@@ -1,8 +1,9 @@
-**Correction de la liaison avec Proxmox Backup Server**
+**Mises à jour depuis le panel**
 
-- « missing permissions 'Datastore.Backup' » à la fin de la liaison : certaines versions de Proxmox Backup Server mettent quelques secondes à reconnaître un accès tout juste créé. Celetrics attend maintenant qu'il soit reconnu.
-- La recherche du serveur, à la première étape, pouvait bloquer l'interface d'un Proxmox Backup Server 4.0.6 jusqu'au redémarrage de son service. Corrigé.
-- Relier de nouveau fonctionne aussi après une sauvegarde coupée en cours de route.
-- Message plus clair quand le Proxmox Backup Server coupe pendant une sauvegarde.
+- Nouvelle page Mises à jour : Celetrics cherche les nouvelles versions tout seul et les installe quand vous cliquez sur « Mettre à jour ».
+- Avant : Celetrics se sauvegarde sur votre Proxmox Backup Server. Sans sauvegarde réussie, rien n'est installé.
+- Pendant : le paquet est comparé à celui qui a été publié. Vos machines continuent de tourner.
+- Après : tout est contrôlé. En cas de problème ou de coupure de courant, la version et les données d'avant sont remises.
+- Aussi en ligne de commande : `sudo celetrics mise-a-jour`.
 
-Mise à jour : `sudo apt install ./celetrics_0.4.1_amd64.deb`
+Mise à jour : `sudo apt install ./celetrics_0.5.0_amd64.deb`
