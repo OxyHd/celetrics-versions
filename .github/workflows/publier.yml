@@ -1,0 +1,28 @@
+# Une version est publiée en poussant la branche « paquet », avec dans le dossier paquet/ :
+# le .deb, installer.sh, SHA256SUMS et NOTES.md. Une version déjà publiée n'est jamais remplacée.
+name: Publier
+on:
+  push:
+    branches: [paquet]
+permissions:
+  contents: write
+concurrency: publier
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Contrôler puis publier
+        working-directory: paquet
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          sha256sum --strict -c SHA256SUMS
+          v=$(dpkg-deb -f celetrics_*_amd64.deb Version)
+          [[ $v =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(dpkg-deb -f "celetrics_${v}_amd64.deb" Package)" = celetrics
+          grep -q " celetrics_${v}_amd64.deb$" SHA256SUMS
+          grep -q " installer.sh$" SHA256SUMS
+          gh release create "v$v" "celetrics_${v}_amd64.deb" installer.sh SHA256SUMS --target main --title "Celetrics $v" --notes-file NOTES.md
