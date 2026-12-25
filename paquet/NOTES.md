@@ -1,9 +1,8 @@
-**Sauvegardes sur Proxmox Backup Server**
+**Correction de la liaison avec Proxmox Backup Server**
 
-- Nouvelle page Sauvegardes : donnez l'adresse du Proxmox Backup Server, connectez-vous une fois, choisissez le datastore. Celetrics crée ses accès et teste une vraie sauvegarde et une vraie restauration.
-- Chaque nuit, toutes les machines puis Celetrics lui-même, sans arrêt. 7 jours, 4 semaines et 6 mois sont gardés.
-- Restauration à côté, sous un autre nom, ou à la place de la machine.
-- Tout est chiffré avant l'envoi. Téléchargez la clé de récupération et gardez-la hors du serveur.
-- Un numéro de machine ou de société n'est plus jamais réutilisé.
+- « missing permissions 'Datastore.Backup' » à la fin de la liaison : certaines versions de Proxmox Backup Server mettent quelques secondes à reconnaître un accès tout juste créé. Celetrics attend maintenant qu'il soit reconnu.
+- La recherche du serveur, à la première étape, pouvait bloquer l'interface d'un Proxmox Backup Server 4.0.6 jusqu'au redémarrage de son service. Corrigé.
+- Relier de nouveau fonctionne aussi après une sauvegarde coupée en cours de route.
+- Message plus clair quand le Proxmox Backup Server coupe pendant une sauvegarde.
 
-Mise à jour : `sudo apt install ./celetrics_0.4.0_amd64.deb`
+Mise à jour : `sudo apt install ./celetrics_0.4.1_amd64.deb`
